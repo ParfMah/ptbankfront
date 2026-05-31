@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Movimentos — AtlânticoPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/transactions.css" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><a href="/" class="logo"><div class="logo-mark">A</div><span class="logo-text">Atlântico<span>Pay</span></span></a></div>
+    <nav class="sidebar-nav">
+      <span class="nav-group-label">Principal</span>
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>Painel</a>
+      <a href="transfer.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></span>Transferências</a>
+      <a href="transactions.html" class="nav-item active"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>Movimentos</a>
+      <a href="loans.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Empréstimos</a>
+      <a href="statements.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Extratos</a>
+      <span class="nav-group-label" style="margin-top:8px;">Conta</span>
+      <a href="profile.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Perfil e Segurança</a>
+      <a href="admin.html" class="nav-item nav-item--admin" style="display:none;"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg></span>Administração<span class="nav-badge">Admin</span></a>
+      <button class="nav-item" onclick="logout()" style="width:100%;text-align:left;"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>Terminar sessão</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user" id="sidebarUser">
+        <div class="user-avatar" id="sidebarAvatar">--</div>
+        <div style="overflow:hidden;"><div class="user-name" id="sidebarName">A carregar...</div><div class="user-email" id="sidebarEmail">...</div></div>
+        <svg class="sidebar-user-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="app-main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-burger" id="topbarBurger"><span></span><span></span><span></span></button>
+        <span class="topbar-title">Movimentos</span>
+      </div>
+      <div class="topbar-right">
+        <a href="statements.html" class="btn btn-ghost btn-sm hide-mobile">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Extrato PDF
+        </a>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Filtros -->
+      <div class="tx-filters animate-fadeUp">
+        <div class="tx-filters__search">
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="txSearch" class="form-input" placeholder="Pesquisar movimentos..." />
+          </div>
+        </div>
+        <div class="tx-filters__right">
+          <select id="txTypeFilter" class="form-input" style="width:auto;">
+            <option value="">Todos os tipos</option>
+            <option value="deposit">Depósitos</option>
+            <option value="transfer_out">Transferências enviadas</option>
+            <option value="transfer_in">Transferências recebidas</option>
+            <option value="loan_credit">Empréstimos creditados</option>
+          </select>
+          <select id="txPeriodFilter" class="form-input" style="width:auto;">
+            <option value="30">Últimos 30 dias</option>
+            <option value="90">Últimos 90 dias</option>
+            <option value="180">Últimos 6 meses</option>
+            <option value="365">Último ano</option>
+            <option value="all">Todos</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Resumo do período -->
+      <div class="tx-summary animate-fadeUp delay-1">
+        <div class="tx-summary__item">
+          <span class="tx-summary__label">Total entradas</span>
+          <span class="tx-summary__value tx-summary__value--in" id="summaryIn">—</span>
+        </div>
+        <div class="tx-summary__sep"></div>
+        <div class="tx-summary__item">
+          <span class="tx-summary__label">Total saídas</span>
+          <span class="tx-summary__value tx-summary__value--out" id="summaryOut">—</span>
+        </div>
+        <div class="tx-summary__sep"></div>
+        <div class="tx-summary__item">
+          <span class="tx-summary__label">Movimentos</span>
+          <span class="tx-summary__value" id="summaryCount">—</span>
+        </div>
+      </div>
+
+      <!-- Lista de movimentos agrupados por data -->
+      <div class="panel animate-fadeUp delay-2">
+        <div id="txList">
+          <!-- Skeletons -->
+          <div style="padding:16px 20px;border-bottom:1px solid var(--border);">
+            <div class="skeleton" style="width:100px;height:12px;margin-bottom:12px;"></div>
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+              <div class="skeleton" style="width:40px;height:40px;border-radius:10px;flex-shrink:0;"></div>
+              <div style="flex:1;"><div class="skeleton" style="width:55%;height:14px;margin-bottom:6px;"></div><div class="skeleton" style="width:35%;height:12px;"></div></div>
+              <div class="skeleton" style="width:70px;height:16px;"></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <div class="skeleton" style="width:40px;height:40px;border-radius:10px;flex-shrink:0;"></div>
+              <div style="flex:1;"><div class="skeleton" style="width:70%;height:14px;margin-bottom:6px;"></div><div class="skeleton" style="width:40%;height:12px;"></div></div>
+              <div class="skeleton" style="width:60px;height:16px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paginação -->
+        <div class="tx-pagination" id="txPagination" style="display:none;">
+          <button class="btn btn-ghost btn-sm" id="txPrevBtn" disabled>← Anterior</button>
+          <span class="tx-pagination__info" id="txPageInfo">Página 1</span>
+          <button class="btn btn-ghost btn-sm" id="txNextBtn">Seguinte →</button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/transactions.js"></script>
+</body>
+</html>

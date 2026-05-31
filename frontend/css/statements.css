@@ -1,0 +1,162 @@
+/* ============================================================
+   AtlânticoPay — Styles de la page des relevés
+   Fichier : css/statements.css
+   ============================================================ */
+
+.statement-generator {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.statement-generator__left {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.statement-generator__icon { font-size: 2.5rem; flex-shrink: 0; }
+
+.statement-generator__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.statement-generator__desc {
+  font-size: .82rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.statement-generator__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 280px;
+}
+
+/* Préréglages */
+.statement-presets {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stmt-preset {
+  padding: 7px 12px;
+  background: rgba(255,255,255,.04);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-full);
+  color: var(--text-secondary);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-body);
+}
+
+.stmt-preset:hover, .stmt-preset.active {
+  background: rgba(255,92,56,.1);
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+/* Dates personnalisées */
+.statement-custom-dates {
+  display: flex;
+  gap: 10px;
+}
+
+/* Infos sur le relevé */
+.statement-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.stmt-info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.stmt-info-icon { font-size: 1.4rem; flex-shrink: 0; }
+
+.stmt-info-title {
+  font-size: .85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.stmt-info-desc { font-size: .78rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* Historique */
+.stmt-history-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+
+.stmt-history-item:last-child { border-bottom: none; }
+.stmt-history-item:hover { background: rgba(255,255,255,.02); }
+
+.stmt-history-icon {
+  width: 40px; height: 40px;
+  border-radius: 10px;
+  background: rgba(74,158,255,.1);
+  color: var(--blue-soft);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+
+.stmt-history-info { flex: 1; }
+
+.stmt-history-period {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.stmt-history-date { font-size: .72rem; color: var(--text-muted); }
+
+.stmt-history-download {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 14px;
+  background: rgba(74,158,255,.08);
+  border: 1px solid rgba(74,158,255,.2);
+  border-radius: var(--radius-full);
+  color: var(--blue-soft);
+  font-size: .78rem; font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--transition-fast);
+}
+
+.stmt-history-download:hover {
+  background: rgba(74,158,255,.16);
+}
+
+@media (max-width: 900px) {
+  .statement-info { grid-template-columns: 1fr; }
+  .statement-generator { flex-direction: column; }
+}

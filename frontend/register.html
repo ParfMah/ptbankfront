@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Criar Conta — AtlânticoPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="bg-orb bg-orb--coral"></div>
+    <div class="bg-orb bg-orb--gold"></div>
+    <div class="bg-orb bg-orb--mint"></div>
+  </div>
+
+  <div class="auth-layout">
+
+    <!-- Painel esquerdo decorativo -->
+    <div class="auth-panel hide-mobile">
+      <div class="auth-panel__inner">
+        <a href="/" class="logo" style="margin-bottom:auto;">
+          <div class="logo-mark">A</div>
+          <span class="logo-text">Atlântico<span>Pay</span></span>
+        </a>
+
+        <!-- Benefícios de abrir conta -->
+        <div class="auth-benefits">
+          <h3 class="auth-benefits__title">Porque escolher o AtlânticoPay?</h3>
+          <div class="auth-benefit">
+            <div class="auth-benefit__icon" style="background:rgba(255,92,56,0.12);color:var(--coral);">✓</div>
+            <div>
+              <div class="auth-benefit__title">Abertura instantânea</div>
+              <div class="auth-benefit__desc">Conta ativa em menos de 2 minutos</div>
+            </div>
+          </div>
+          <div class="auth-benefit">
+            <div class="auth-benefit__icon" style="background:rgba(255,201,71,0.12);color:var(--gold);">✓</div>
+            <div>
+              <div class="auth-benefit__title">Zero mensalidade</div>
+              <div class="auth-benefit__desc">Sem custos escondidos, sem surpresas</div>
+            </div>
+          </div>
+          <div class="auth-benefit">
+            <div class="auth-benefit__icon" style="background:rgba(0,200,150,0.12);color:var(--mint);">✓</div>
+            <div>
+              <div class="auth-benefit__title">Cartão virtual grátis</div>
+              <div class="auth-benefit__desc">Pronto a usar nas suas compras online</div>
+            </div>
+          </div>
+          <div class="auth-benefit">
+            <div class="auth-benefit__icon" style="background:rgba(74,158,255,0.12);color:var(--blue-soft);">✓</div>
+            <div>
+              <div class="auth-benefit__title">Transferências instantâneas</div>
+              <div class="auth-benefit__desc">Para qualquer banco em Portugal</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testemunho -->
+        <div class="auth-panel__stats">
+          <div class="auth-panel__stat">
+            <span class="auth-panel__stat-value">+50K</span>
+            <span class="auth-panel__stat-label">Clientes</span>
+          </div>
+          <div class="auth-panel__stat-sep"></div>
+          <div class="auth-panel__stat">
+            <span class="auth-panel__stat-value">€0</span>
+            <span class="auth-panel__stat-label">Custo mensal</span>
+          </div>
+          <div class="auth-panel__stat-sep"></div>
+          <div class="auth-panel__stat">
+            <span class="auth-panel__stat-value">2 min</span>
+            <span class="auth-panel__stat-label">Para abrir</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Painel direito — formulário -->
+    <div class="auth-form-panel">
+      <a href="/" class="logo auth-logo-mobile hide-desktop">
+        <div class="logo-mark">A</div>
+        <span class="logo-text">Atlântico<span>Pay</span></span>
+      </a>
+
+      <div class="auth-form-container">
+        <div class="auth-header">
+          <h1 class="auth-title">Criar conta grátis</h1>
+          <p class="auth-subtitle">Junte-se a mais de 50.000 portugueses</p>
+        </div>
+
+        <!-- Indicador de progresso -->
+        <div class="register-progress" id="progressBar">
+          <div class="register-progress__fill" id="progressFill" style="width:50%"></div>
+        </div>
+        <div class="register-step-label" id="stepLabel">Passo 1 de 2 — Dados pessoais</div>
+
+        <!-- Alertas -->
+        <div class="alert alert-error" id="registerError" style="display:none;"></div>
+        <div class="alert alert-success" id="registerSuccess" style="display:none;"></div>
+
+        <!-- Formulário em 2 passos -->
+        <form id="registerForm" novalidate>
+
+          <!-- PASSO 1 — Dados pessoais -->
+          <div id="step1">
+            <!-- Nome e apelido em linha -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="firstName">Nome</label>
+                <input type="text" id="firstName" class="form-input" placeholder="Maria" autocomplete="given-name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="lastName">Apelido</label>
+                <input type="text" id="lastName" class="form-input" placeholder="Silva" autocomplete="family-name" required />
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+              <label class="form-label" for="regEmail">Email</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+                <input type="email" id="regEmail" class="form-input" placeholder="maria.silva@email.pt" autocomplete="email" required />
+              </div>
+            </div>
+
+            <!-- Telemóvel -->
+            <div class="form-group">
+              <label class="form-label" for="phone">Telemóvel</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .89h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.84a16 16 0 006.72 6.72l1.21-1.21a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/>
+                </svg>
+                <input type="tel" id="phone" class="form-input" placeholder="+351 912 345 678" autocomplete="tel" required />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-full" id="nextStepBtn">
+              Continuar
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <!-- PASSO 2 — Segurança -->
+          <div id="step2" style="display:none;">
+            <!-- Botão voltar -->
+            <button type="button" class="auth-back-btn" id="backStepBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M19 12H5M12 19l-7-7 7-7"/>
+              </svg>
+              Voltar
+            </button>
+
+            <!-- Palavra-passe -->
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Palavra-passe</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                  <path d="M7 11V7a5 5 0 0110 0v4"/>
+                </svg>
+                <input type="password" id="regPassword" class="form-input" placeholder="Mínimo 8 caracteres" autocomplete="new-password" required />
+                <button type="button" class="input-toggle" id="toggleRegPass">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                </button>
+              </div>
+              <!-- Indicador de força da palavra-passe -->
+              <div class="password-strength" id="passwordStrength" style="display:none;">
+                <div class="password-strength__bars">
+                  <div class="ps-bar" id="psBar1"></div>
+                  <div class="ps-bar" id="psBar2"></div>
+                  <div class="ps-bar" id="psBar3"></div>
+                  <div class="ps-bar" id="psBar4"></div>
+                </div>
+                <span class="password-strength__label" id="psLabel">Muito fraca</span>
+              </div>
+            </div>
+
+            <!-- Confirmar palavra-passe -->
+            <div class="form-group">
+              <label class="form-label" for="confirmPassword">Confirmar palavra-passe</label>
+              <div class="input-wrapper">
+                <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+                <input type="password" id="confirmPassword" class="form-input" placeholder="Repita a palavra-passe" autocomplete="new-password" required />
+              </div>
+            </div>
+
+            <!-- Código de convite (opcional) -->
+            <div class="form-group">
+              <label class="form-label" for="referralCode">Código de convite <span style="color:var(--text-muted);font-weight:400;">(opcional)</span></label>
+              <input type="text" id="referralCode" class="form-input" placeholder="Ex: MARIA2025" />
+            </div>
+
+            <!-- Termos e condições -->
+            <div class="form-group mb-16">
+              <label class="checkbox-label">
+                <input type="checkbox" id="acceptTerms" class="checkbox-input" required />
+                <span class="checkbox-custom"></span>
+                <span>Li e aceito os <a href="#" class="auth-link">Termos de Serviço</a> e a <a href="#" class="auth-link">Política de Privacidade</a></span>
+              </label>
+            </div>
+            <div class="form-group mb-16">
+              <label class="checkbox-label">
+                <input type="checkbox" id="acceptMarketing" class="checkbox-input" />
+                <span class="checkbox-custom"></span>
+                <span>Aceito receber comunicações de marketing por email <span style="color:var(--text-muted);">(opcional)</span></span>
+              </label>
+            </div>
+
+            <!-- Botão criar conta -->
+            <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+              <span id="registerBtnText">Criar conta grátis</span>
+              <div class="spinner spinner-sm" id="registerSpinner" style="display:none;"></div>
+            </button>
+          </div>
+        </form>
+
+        <!-- Link para login -->
+        <p class="auth-switch" style="margin-top:20px;">
+          Já tem conta?
+          <a href="login.html" class="auth-switch-link">Entrar</a>
+        </p>
+      </div>
+
+      <div class="auth-footer">
+        <p>© 2025 AtlânticoPay · <a href="#">Privacidade</a> · <a href="#">Termos</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => initRegisterPage());
+  </script>
+</body>
+</html>

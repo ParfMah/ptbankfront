@@ -1,0 +1,366 @@
+/* ============================================================
+   AtlânticoPay — Styles du panneau d'administration
+   Fichier : css/admin.css
+   ============================================================ */
+
+/* Tag admin dans la sidebar */
+.admin-tag {
+  padding: 2px 8px;
+  background: linear-gradient(135deg, var(--coral), var(--gold));
+  border-radius: var(--radius-full);
+  font-size: .62rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+/* Indicateur en direct */
+.admin-live-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  background: rgba(0,200,150,.08);
+  border: 1px solid rgba(0,200,150,.2);
+  border-radius: var(--radius-full);
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--mint);
+}
+
+.admin-live-dot {
+  width: 7px; height: 7px;
+  background: var(--mint);
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Sections admin */
+.admin-section { animation: fadeIn .3s ease; }
+
+/* KPI Cards */
+.admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all var(--transition-med);
+}
+
+.kpi-card:hover {
+  border-color: rgba(255,255,255,.1);
+  transform: translateY(-2px);
+}
+
+.kpi-card__icon {
+  width: 46px; height: 46px;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+
+.kpi-card__label {
+  font-size: .72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom: 4px;
+}
+
+.kpi-card__value {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -.03em;
+}
+
+/* Grille admin */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+/* Barre d'outils */
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+/* Tableau admin */
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .85rem;
+}
+
+.admin-table thead tr {
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: .7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 13px 16px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.admin-table tbody tr:last-child td { border-bottom: none; }
+
+.admin-table tbody tr:hover td { background: rgba(255,255,255,.02); }
+
+/* Cellule utilisateur avec avatar */
+.td-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.td-user__name {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 1px;
+}
+
+.td-user__id {
+  font-size: .68rem;
+  color: var(--text-muted);
+  font-family: 'Courier New', monospace;
+}
+
+/* Boutons d'action dans le tableau */
+.admin-action-btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  font-size: .72rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  font-family: var(--font-body);
+  transition: all var(--transition-fast);
+}
+
+.admin-action-btn--view {
+  background: rgba(74,158,255,.1);
+  color: var(--blue-soft);
+}
+
+.admin-action-btn--view:hover { background: rgba(74,158,255,.2); }
+
+.admin-action-btn--suspend {
+  background: rgba(239,68,68,.1);
+  color: #EF4444;
+}
+
+.admin-action-btn--suspend:hover { background: rgba(239,68,68,.2); }
+
+.admin-action-btn--activate {
+  background: rgba(0,200,150,.1);
+  color: var(--mint);
+}
+
+.admin-action-btn--activate:hover { background: rgba(0,200,150,.2); }
+
+/* Profil utilisateur dans la modale */
+.admin-user-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  margin-bottom: 20px;
+}
+
+.admin-user-profile__info { flex: 1; }
+
+.admin-user-profile__name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.admin-user-profile__email {
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+.admin-user-profile__balance {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--mint);
+}
+
+/* Opérations sur le solde */
+.admin-balance-ops {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.admin-op-btn {
+  flex: 1;
+  padding: 10px;
+  background: rgba(255,255,255,.04);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: .875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.admin-op-btn span { font-size: 1.2rem; }
+
+.admin-op-btn.active[data-op="credit"] {
+  background: rgba(0,200,150,.1);
+  border-color: var(--mint);
+  color: var(--mint);
+}
+
+.admin-op-btn.active[data-op="debit"] {
+  background: rgba(255,92,56,.1);
+  border-color: var(--coral);
+  color: var(--coral);
+}
+
+/* Info d'état de compte */
+.admin-status-info {
+  padding: 14px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: .875rem;
+  color: var(--text-secondary);
+}
+
+/* Détail d'un emprunt dans la modale */
+.admin-loan-detail {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.admin-loan-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  font-size: .875rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-loan-row:last-child { border-bottom: none; }
+.admin-loan-row__label { color: var(--text-muted); font-size: .78rem; }
+.admin-loan-row__value { color: var(--text-primary); font-weight: 600; }
+
+/* Item d'emprunt dans la liste admin */
+.admin-loan-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+
+.admin-loan-item:last-child { border-bottom: none; }
+.admin-loan-item:hover { background: rgba(255,255,255,.02); }
+
+.admin-loan-item__info { flex: 1; }
+
+.admin-loan-item__user {
+  font-size: .875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.admin-loan-item__purpose {
+  font-size: .75rem;
+  color: var(--text-secondary);
+}
+
+.admin-loan-item__date {
+  font-size: .7rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.admin-loan-item__amount {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--gold);
+  text-align: right;
+  margin-bottom: 4px;
+}
+
+/* Item utilisateur mini (dashboard) */
+.admin-user-mini {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+  cursor: pointer;
+}
+
+.admin-user-mini:last-child { border-bottom: none; }
+.admin-user-mini:hover { background: rgba(255,255,255,.02); }
+
+.admin-user-mini__info { flex: 1; overflow: hidden; }
+.admin-user-mini__name { font-size: .875rem; font-weight: 600; color: var(--text-primary); }
+.admin-user-mini__email { font-size: .72rem; color: var(--text-muted); }
+
+@media (max-width: 1100px) {
+  .admin-kpis { grid-template-columns: repeat(2, 1fr); }
+  .admin-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .admin-kpis { grid-template-columns: 1fr 1fr; }
+  .admin-table th, .admin-table td { padding: 10px 10px; font-size: .78rem; }
+}

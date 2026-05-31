@@ -1,0 +1,203 @@
+/* ============================================================
+   AtlânticoPay — Styles de la page des emprunts
+   Fichier : css/loans.css
+   ============================================================ */
+
+/* Banner informatif */
+.loan-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  background: linear-gradient(135deg, rgba(255,201,71,0.07), rgba(255,92,56,0.05));
+  border: 1px solid rgba(255,201,71,0.2);
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.loan-banner__content {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.loan-banner__icon { font-size: 2rem; }
+
+.loan-banner__title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.loan-banner__desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Grille principale */
+.loans-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* Item d'emprunt actif */
+.loan-active-item {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.loan-active-item:last-child { border-bottom: none; }
+
+.loan-active-item__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.loan-active-item__title {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.loan-active-item__date {
+  font-size: .72rem;
+  color: var(--text-muted);
+}
+
+.loan-active-item__amount {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--coral);
+}
+
+.loan-progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.loan-progress-bar__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--mint), var(--blue-soft));
+  border-radius: 3px;
+  transition: width .6s ease;
+}
+
+.loan-active-item__stats {
+  display: flex;
+  justify-content: space-between;
+  font-size: .72rem;
+  color: var(--text-muted);
+}
+
+/* Item d'historique */
+.loan-history-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--transition-fast);
+}
+
+.loan-history-item:last-child { border-bottom: none; }
+
+.loan-history-item:hover { background: rgba(255,255,255,0.02); }
+
+.loan-history-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .9rem;
+  flex-shrink: 0;
+}
+
+.loan-history-info { flex: 1; overflow: hidden; }
+
+.loan-history-purpose {
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.loan-history-date {
+  font-size: .72rem;
+  color: var(--text-muted);
+}
+
+.loan-history-right { text-align: right; flex-shrink: 0; }
+
+.loan-history-amount {
+  font-size: .9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+/* Simulateur */
+.loan-simulator {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.loan-sim-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.loan-sim-result {
+  display: flex;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.loan-sim-item {
+  flex: 1;
+  text-align: center;
+  padding: 0 8px;
+  border-right: 1px solid var(--border);
+}
+
+.loan-sim-item:last-child { border-right: none; }
+
+.loan-sim-label {
+  display: block;
+  font-size: .68rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+
+.loan-sim-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+  .loans-grid { grid-template-columns: 1fr; }
+  .loan-banner { flex-direction: column; align-items: flex-start; }
+  .loan-sim-row { flex-direction: column; gap: 0; }
+}

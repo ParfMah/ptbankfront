@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar — AtlânticoPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <!-- Fundo animado -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="bg-orb bg-orb--coral"></div>
+    <div class="bg-orb bg-orb--gold"></div>
+    <div class="bg-orb bg-orb--mint"></div>
+  </div>
+
+  <!-- Layout auth split -->
+  <div class="auth-layout">
+
+    <!-- Painel esquerdo — decorativo -->
+    <div class="auth-panel hide-mobile">
+      <div class="auth-panel__inner">
+        <!-- Logo -->
+        <a href="/" class="logo" style="margin-bottom:auto;">
+          <div class="logo-mark">A</div>
+          <span class="logo-text">Atlântico<span>Pay</span></span>
+        </a>
+
+        <!-- Citação / destaque -->
+        <div class="auth-panel__quote">
+          <div class="auth-panel__quote-icon">💬</div>
+          <blockquote class="auth-panel__quote-text">
+            "Finalmente um banco que entende o ritmo da vida portuguesa."
+          </blockquote>
+          <div class="auth-panel__quote-author">
+            <div class="auth-panel__avatar">AS</div>
+            <div>
+              <div class="auth-panel__author-name">Ana Santos</div>
+              <div class="auth-panel__author-role">Clínica, Porto</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats decorativas -->
+        <div class="auth-panel__stats">
+          <div class="auth-panel__stat">
+            <span class="auth-panel__stat-value">€2.4B</span>
+            <span class="auth-panel__stat-label">Transacionados</span>
+          </div>
+          <div class="auth-panel__stat-sep"></div>
+          <div class="auth-panel__stat">
+            <span class="auth-panel__stat-value">99.9%</span>
+            <span class="auth-panel__stat-label">Disponibilidade</span>
+          </div>
+          <div class="auth-panel__stat-sep"></div>
+          <div class="auth-panel__stat">
+            <span class="auth-panel__stat-value">4.9★</span>
+            <span class="auth-panel__stat-label">Avaliação</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Painel direito — formulário -->
+    <div class="auth-form-panel">
+      <!-- Logo mobile -->
+      <a href="/" class="logo auth-logo-mobile hide-desktop">
+        <div class="logo-mark">A</div>
+        <span class="logo-text">Atlântico<span>Pay</span></span>
+      </a>
+
+      <div class="auth-form-container">
+        <!-- Cabeçalho -->
+        <div class="auth-header">
+          <h1 class="auth-title">Bem-vindo de volta</h1>
+          <p class="auth-subtitle">Entre na sua conta AtlânticoPay</p>
+        </div>
+
+        <!-- Alertas -->
+        <div class="alert alert-error" id="loginError" style="display:none;"></div>
+        <div class="alert alert-success" id="loginSuccess" style="display:none;"></div>
+
+        <!-- Formulário de login -->
+        <form id="loginForm" novalidate>
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <input
+                type="email"
+                id="loginEmail"
+                class="form-input"
+                placeholder="o.seu@email.pt"
+                autocomplete="email"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <div class="flex-between mb-8">
+              <label class="form-label" for="loginPassword">Palavra-passe</label>
+              <a href="forgot-password.html" class="auth-forgot-link">Esqueceu-se?</a>
+            </div>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0110 0v4"/>
+              </svg>
+              <input
+                type="password"
+                id="loginPassword"
+                class="form-input"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                required
+              />
+              <button type="button" class="input-toggle" id="togglePassword" aria-label="Mostrar palavra-passe">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="eyeIcon">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Campo 2FA (inicialmente oculto) -->
+          <div class="form-group" id="twoFAGroup" style="display:none;">
+            <label class="form-label" for="twoFACode">Código de Autenticação (2FA)</label>
+            <div class="input-wrapper">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <input
+                type="text"
+                id="twoFACode"
+                class="form-input"
+                placeholder="000 000"
+                maxlength="6"
+                autocomplete="one-time-code"
+                inputmode="numeric"
+                pattern="[0-9]*"
+              />
+            </div>
+            <p class="form-hint">Introduza o código de 6 dígitos da sua aplicação autenticadora</p>
+          </div>
+
+          <!-- Lembrar-me -->
+          <div class="auth-remember">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe" class="checkbox-input" />
+              <span class="checkbox-custom"></span>
+              <span>Lembrar-me durante 30 dias</span>
+            </label>
+          </div>
+
+          <!-- Botão submit -->
+          <button type="submit" class="btn btn-primary btn-full" id="loginBtn" style="margin-bottom:16px;">
+            <span id="loginBtnText">Entrar na conta</span>
+            <div class="spinner spinner-sm" id="loginSpinner" style="display:none;"></div>
+          </button>
+        </form>
+
+        <!-- Link para registro -->
+        <p class="auth-switch">
+          Não tem conta?
+          <a href="register.html" class="auth-switch-link">Criar conta grátis</a>
+        </p>
+
+        <!-- Divisor -->
+        <div class="divider">
+          <span>ou continue com</span>
+        </div>
+
+        <!-- Formas alternativas (demonstração) -->
+        <div class="auth-social">
+          <button class="auth-social-btn" type="button">
+            <span>🔑</span>
+            <span>Chave de acesso</span>
+          </button>
+          <button class="auth-social-btn" type="button">
+            <span>📱</span>
+            <span>SMS</span>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Rodapé auth -->
+      <div class="auth-footer">
+        <p>© 2025 AtlânticoPay · <a href="#">Privacidade</a> · <a href="#">Termos</a></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Inicializar a página de login
+    document.addEventListener('DOMContentLoaded', () => initLoginPage());
+  </script>
+</body>
+</html>

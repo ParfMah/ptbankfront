@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Empréstimos — AtlânticoPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/loans.css" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="logo"><div class="logo-mark">A</div><span class="logo-text">Atlântico<span>Pay</span></span></a>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-group-label">Principal</span>
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>Painel</a>
+      <a href="transfer.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></span>Transferências</a>
+      <a href="transactions.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Movimentos</a>
+      <a href="loans.html" class="nav-item active"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Empréstimos</a>
+      <a href="statements.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Extratos</a>
+      <span class="nav-group-label" style="margin-top:8px;">Conta</span>
+      <a href="profile.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Perfil e Segurança</a>
+      <a href="admin.html" class="nav-item nav-item--admin" style="display:none;"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 4.93a10 10 0 000 14.14"/></svg></span>Administração<span class="nav-badge">Admin</span></a>
+      <button class="nav-item" onclick="logout()" style="width:100%;text-align:left;"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>Terminar sessão</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user" id="sidebarUser">
+        <div class="user-avatar" id="sidebarAvatar">--</div>
+        <div style="overflow:hidden;"><div class="user-name" id="sidebarName">A carregar...</div><div class="user-email" id="sidebarEmail">...</div></div>
+        <svg class="sidebar-user-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="app-main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-burger" id="topbarBurger"><span></span><span></span><span></span></button>
+        <span class="topbar-title">Empréstimos</span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-primary btn-sm" id="openLoanModal">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Pedir empréstimo
+        </button>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- Banner informativo -->
+      <div class="loan-banner animate-fadeUp">
+        <div class="loan-banner__content">
+          <div class="loan-banner__icon">🏦</div>
+          <div>
+            <div class="loan-banner__title">Empréstimos rápidos e transparentes</div>
+            <div class="loan-banner__desc">Até €50.000 · Decisão em minutos · Taxa fixa · Sem penalizações por reembolso antecipado</div>
+          </div>
+        </div>
+        <button class="btn btn-gold" id="openLoanModal2">Simular empréstimo</button>
+      </div>
+
+      <!-- Grid: lista de pedidos + empréstimos ativos -->
+      <div class="loans-grid animate-fadeUp delay-1">
+
+        <!-- Empréstimos ativos -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Empréstimos ativos</span>
+            <span class="badge badge-coral" id="activeCount">0</span>
+          </div>
+          <div id="activeLoansList">
+            <div class="empty-state">
+              <div class="empty-state__icon">✅</div>
+              <div class="empty-state__title">Sem empréstimos ativos</div>
+              <div class="empty-state__desc">Nenhum empréstimo ativo de momento</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Histórico de pedidos -->
+        <div class="panel">
+          <div class="panel-header">
+            <span class="panel-title">Histórico de pedidos</span>
+          </div>
+          <div id="loanHistory">
+            <div class="panel-body">
+              <div class="skeleton" style="height:60px;border-radius:10px;margin-bottom:10px;"></div>
+              <div class="skeleton" style="height:60px;border-radius:10px;"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ═══ MODAL PEDIDO DE EMPRÉSTIMO ═══════════════════════ -->
+  <div class="modal-overlay" id="loanModalOverlay">
+    <div class="modal" style="max-width:520px;">
+      <button class="modal-close" onclick="closeModal('loanModalOverlay')">✕</button>
+      <div class="modal-title">Pedido de empréstimo</div>
+      <div class="modal-desc">Preencha os dados abaixo. Decisão em menos de 5 minutos.</div>
+
+      <div class="alert alert-error"   id="loanError"   style="display:none;"></div>
+      <div class="alert alert-success" id="loanSuccess" style="display:none;"></div>
+
+      <!-- Simulador rápido -->
+      <div class="loan-simulator">
+        <div class="loan-sim-row">
+          <div class="form-group" style="margin-bottom:0;flex:1;">
+            <label class="form-label">Montante solicitado</label>
+            <div class="input-wrapper">
+              <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-weight:700;">€</span>
+              <input type="number" id="loanAmount" class="form-input" style="padding-left:30px;" placeholder="5000" min="500" max="50000" step="100" oninput="updateLoanSimulator()" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;flex:1;">
+            <label class="form-label">Prazo (meses)</label>
+            <select id="loanTerm" class="form-input" onchange="updateLoanSimulator()">
+              <option value="6">6 meses</option>
+              <option value="12" selected>12 meses</option>
+              <option value="24">24 meses</option>
+              <option value="36">36 meses</option>
+              <option value="48">48 meses</option>
+              <option value="60">60 meses</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Resultado da simulação -->
+        <div class="loan-sim-result" id="loanSimResult">
+          <div class="loan-sim-item">
+            <span class="loan-sim-label">Prestação mensal estimada</span>
+            <span class="loan-sim-value" id="simMonthly">—</span>
+          </div>
+          <div class="loan-sim-item">
+            <span class="loan-sim-label">Taxa de juro (TAE)</span>
+            <span class="loan-sim-value" id="simRate">7,5%</span>
+          </div>
+          <div class="loan-sim-item">
+            <span class="loan-sim-label">Total a pagar</span>
+            <span class="loan-sim-value" id="simTotal">—</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Finalidade do empréstimo</label>
+        <select id="loanPurpose" class="form-input">
+          <option value="">Selecionar finalidade...</option>
+          <option value="habitação">Habitação / Remodelação</option>
+          <option value="automóvel">Automóvel</option>
+          <option value="educação">Educação / Formação</option>
+          <option value="saúde">Saúde</option>
+          <option value="negócio">Negócio / Empresa</option>
+          <option value="consolidação">Consolidação de dívidas</option>
+          <option value="outro">Outro</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Rendimento mensal líquido</label>
+        <div class="input-wrapper">
+          <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-weight:700;">€</span>
+          <input type="number" id="loanIncome" class="form-input" style="padding-left:30px;" placeholder="1500" min="500" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Mensagem / observações <span style="color:var(--text-muted);font-weight:400;">(opcional)</span></label>
+        <textarea id="loanMessage" class="form-input" style="resize:vertical;min-height:80px;" placeholder="Informação adicional para análise do pedido..." maxlength="500"></textarea>
+      </div>
+
+      <button class="btn btn-primary btn-full" id="loanSubmitBtn">
+        <span id="loanBtnText">Submeter pedido de empréstimo</span>
+        <div class="spinner spinner-sm" id="loanSpinner" style="display:none;"></div>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/loans.js"></script>
+</body>
+</html>

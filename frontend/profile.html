@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perfil e Segurança — AtlânticoPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/profile.css" />
+</head>
+<body>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><a href="/" class="logo"><div class="logo-mark">A</div><span class="logo-text">Atlântico<span>Pay</span></span></a></div>
+    <nav class="sidebar-nav">
+      <span class="nav-group-label">Principal</span>
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>Painel</a>
+      <a href="transfer.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></span>Transferências</a>
+      <a href="transactions.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>Movimentos</a>
+      <a href="loans.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Empréstimos</a>
+      <a href="statements.html" class="nav-item"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>Extratos</a>
+      <span class="nav-group-label" style="margin-top:8px;">Conta</span>
+      <a href="profile.html" class="nav-item active"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>Perfil e Segurança</a>
+      <a href="admin.html" class="nav-item nav-item--admin" style="display:none;"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/></svg></span>Administração<span class="nav-badge">Admin</span></a>
+      <button class="nav-item" onclick="logout()" style="width:100%;text-align:left;"><span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>Terminar sessão</button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user" id="sidebarUser">
+        <div class="user-avatar" id="sidebarAvatar">--</div>
+        <div style="overflow:hidden;"><div class="user-name" id="sidebarName">A carregar...</div><div class="user-email" id="sidebarEmail">...</div></div>
+        <svg class="sidebar-user-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <main class="app-main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-burger" id="topbarBurger"><span></span><span></span><span></span></button>
+        <span class="topbar-title">Perfil e Segurança</span>
+      </div>
+    </div>
+
+    <div class="page-content">
+      <div class="profile-grid">
+
+        <!-- ── Coluna esquerda: Avatar + dados rápidos ─── -->
+        <div class="profile-sidebar-card animate-fadeUp">
+          <div class="profile-avatar-wrap">
+            <div class="user-avatar user-avatar--lg profile-avatar" id="profileAvatar">--</div>
+            <div class="profile-avatar-edit" title="Alterar foto">✏️</div>
+          </div>
+          <div class="profile-name" id="profileName">A carregar...</div>
+          <div class="profile-email-display" id="profileEmailDisplay">...</div>
+          <div class="profile-badges" id="profileBadges">
+            <span class="badge badge-success">Conta verificada</span>
+          </div>
+          <div class="profile-stats">
+            <div class="profile-stat">
+              <span class="profile-stat__value" id="pStatBalance">—</span>
+              <span class="profile-stat__label">Saldo</span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat__value" id="pStatTx">—</span>
+              <span class="profile-stat__label">Movimentos</span>
+            </div>
+            <div class="profile-stat">
+              <span class="profile-stat__value" id="pStatSince">—</span>
+              <span class="profile-stat__label">Membro desde</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Coluna direita: secções de configuração ── -->
+        <div class="profile-sections">
+
+          <!-- Secção: Dados pessoais -->
+          <div class="panel animate-fadeUp delay-1">
+            <div class="panel-header">
+              <span class="panel-title">Dados pessoais</span>
+              <button class="btn btn-ghost btn-sm" id="editProfileBtn">Editar</button>
+            </div>
+            <div class="panel-body" id="profileViewMode">
+              <div class="profile-info-grid">
+                <div class="profile-info-item">
+                  <span class="profile-info-label">Nome</span>
+                  <span class="profile-info-value" id="infoName">—</span>
+                </div>
+                <div class="profile-info-item">
+                  <span class="profile-info-label">Email</span>
+                  <span class="profile-info-value" id="infoEmail">—</span>
+                </div>
+                <div class="profile-info-item">
+                  <span class="profile-info-label">Telemóvel</span>
+                  <span class="profile-info-value" id="infoPhone">—</span>
+                </div>
+                <div class="profile-info-item">
+                  <span class="profile-info-label">Membro desde</span>
+                  <span class="profile-info-value" id="infoSince">—</span>
+                </div>
+              </div>
+            </div>
+            <!-- Modo edição (oculto por defeito) -->
+            <div class="panel-body" id="profileEditMode" style="display:none;">
+              <div class="alert alert-error"   id="profileError"   style="display:none;"></div>
+              <div class="alert alert-success" id="profileSuccess" style="display:none;"></div>
+              <div class="form-row-2">
+                <div class="form-group"><label class="form-label">Nome</label><input type="text" id="editFirstName" class="form-input" /></div>
+                <div class="form-group"><label class="form-label">Apelido</label><input type="text" id="editLastName" class="form-input" /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Telemóvel</label><input type="tel" id="editPhone" class="form-input" /></div>
+              <div class="flex gap-8">
+                <button class="btn btn-ghost btn-sm" id="cancelEditBtn">Cancelar</button>
+                <button class="btn btn-primary btn-sm" id="saveProfileBtn">
+                  <span id="saveProfileText">Guardar alterações</span>
+                  <div class="spinner spinner-sm" id="saveProfileSpinner" style="display:none;"></div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Secção: Alterar palavra-passe -->
+          <div class="panel animate-fadeUp delay-2">
+            <div class="panel-header">
+              <span class="panel-title">Alterar palavra-passe</span>
+            </div>
+            <div class="panel-body">
+              <div class="alert alert-error"   id="passError"   style="display:none;"></div>
+              <div class="alert alert-success" id="passSuccess" style="display:none;"></div>
+              <div class="form-group">
+                <label class="form-label">Palavra-passe atual</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                  <input type="password" id="currentPassword" class="form-input" placeholder="Palavra-passe atual" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nova palavra-passe</label>
+                <div class="input-wrapper">
+                  <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <input type="password" id="newPasswordProf" class="form-input" placeholder="Mínimo 8 caracteres" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Confirmar nova palavra-passe</label>
+                <input type="password" id="confirmPasswordProf" class="form-input" placeholder="Repita a nova palavra-passe" />
+              </div>
+              <button class="btn btn-primary btn-sm" id="changePassBtn">
+                <span id="changePassText">Atualizar palavra-passe</span>
+                <div class="spinner spinner-sm" id="changePassSpinner" style="display:none;"></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Secção: Autenticação de dois fatores (2FA) -->
+          <div class="panel animate-fadeUp delay-3">
+            <div class="panel-header">
+              <span class="panel-title">Autenticação de dois fatores (2FA)</span>
+              <span class="badge" id="twoFAStatusBadge">A carregar...</span>
+            </div>
+            <div class="panel-body">
+
+              <!-- Estado: 2FA desativado -->
+              <div id="twoFADisabled">
+                <div class="twofa-info">
+                  <div class="twofa-info__icon">🔐</div>
+                  <div>
+                    <div class="twofa-info__title">Reforce a segurança da sua conta</div>
+                    <div class="twofa-info__desc">
+                      A autenticação de dois fatores adiciona uma camada extra de segurança.
+                      Além da palavra-passe, precisará de um código gerado pela aplicação autenticadora.
+                    </div>
+                  </div>
+                </div>
+                <div class="twofa-apps">
+                  <span class="twofa-app-badge">📱 Google Authenticator</span>
+                  <span class="twofa-app-badge">📱 Authy</span>
+                  <span class="twofa-app-badge">📱 Microsoft Authenticator</span>
+                </div>
+                <button class="btn btn-primary btn-sm" id="enable2FABtn">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  Ativar autenticação 2FA
+                </button>
+              </div>
+
+              <!-- Estado: Configuração 2FA (QR Code) -->
+              <div id="twoFASetup" style="display:none;">
+                <div class="twofa-steps">
+                  <div class="twofa-step">
+                    <div class="twofa-step__num">1</div>
+                    <div>Instale uma aplicação autenticadora no seu telemóvel (Google Authenticator, Authy, etc.)</div>
+                  </div>
+                  <div class="twofa-step">
+                    <div class="twofa-step__num">2</div>
+                    <div>Digitalize o QR Code abaixo ou introduza a chave manualmente</div>
+                  </div>
+                  <div class="twofa-step">
+                    <div class="twofa-step__num">3</div>
+                    <div>Introduza o código de 6 dígitos gerado pela aplicação</div>
+                  </div>
+                </div>
+
+                <!-- QR Code -->
+                <div class="twofa-qr-wrap">
+                  <div class="twofa-qr" id="twoFAQrCode">
+                    <div class="spinner spinner-lg"></div>
+                  </div>
+                  <div class="twofa-secret-wrap">
+                    <div class="twofa-secret-label">Chave manual (backup)</div>
+                    <div class="twofa-secret" id="twoFASecret">— — — —</div>
+                    <button class="btn btn-ghost btn-sm" onclick="copySecret()">Copiar chave</button>
+                  </div>
+                </div>
+
+                <!-- Campo de verificação do código -->
+                <div class="form-group" style="margin-top:20px;">
+                  <label class="form-label">Código de verificação</label>
+                  <div class="twofa-code-input">
+                    <input type="text" id="twoFAVerifyCode" class="form-input" placeholder="000 000" maxlength="6" inputmode="numeric" style="text-align:center;letter-spacing:.3em;font-size:1.2rem;font-weight:700;" />
+                  </div>
+                </div>
+
+                <div class="alert alert-error" id="twoFASetupError" style="display:none;"></div>
+
+                <div class="flex gap-8">
+                  <button class="btn btn-ghost btn-sm" id="cancel2FABtn">Cancelar</button>
+                  <button class="btn btn-primary btn-sm" id="verify2FABtn">
+                    <span id="verify2FAText">Verificar e ativar</span>
+                    <div class="spinner spinner-sm" id="verify2FASpinner" style="display:none;"></div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Estado: 2FA ativado -->
+              <div id="twoFAEnabled" style="display:none;">
+                <div class="twofa-active">
+                  <div class="twofa-active__icon">✓</div>
+                  <div>
+                    <div class="twofa-active__title">2FA está ativo</div>
+                    <div class="twofa-active__desc">A sua conta está protegida com autenticação de dois fatores.</div>
+                  </div>
+                </div>
+                <div class="alert alert-error" id="disable2FAError" style="display:none;"></div>
+                <div class="form-group" style="margin-top:16px;">
+                  <label class="form-label">Introduza o código 2FA para desativar</label>
+                  <input type="text" id="disable2FACode" class="form-input" placeholder="000 000" maxlength="6" inputmode="numeric" />
+                </div>
+                <button class="btn btn-danger btn-sm" id="disable2FABtn">
+                  <span id="disable2FAText">Desativar 2FA</span>
+                  <div class="spinner spinner-sm" id="disable2FASpinner" style="display:none;"></div>
+                </button>
+              </div>
+
+            </div>
+          </div>
+
+        </div><!-- /profile-sections -->
+      </div><!-- /profile-grid -->
+    </div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

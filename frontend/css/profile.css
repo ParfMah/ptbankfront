@@ -1,0 +1,289 @@
+/* ============================================================
+   AtlânticoPay — Styles de la page profil
+   Fichier : css/profile.css
+   ============================================================ */
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+/* Carte latérale du profil */
+.profile-sidebar-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.profile-avatar-wrap {
+  position: relative;
+  margin-bottom: 4px;
+}
+
+.profile-avatar {
+  width: 80px !important;
+  height: 80px !important;
+  border-radius: 22px !important;
+  font-size: 1.5rem !important;
+  box-shadow: 0 8px 24px rgba(255,92,56,.25);
+}
+
+.profile-avatar-edit {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  width: 24px;
+  height: 24px;
+  background: var(--bg-surface);
+  border: 2px solid var(--bg-card);
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .7rem;
+  cursor: pointer;
+}
+
+.profile-name {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -.02em;
+}
+
+.profile-email-display {
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+.profile-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.profile-stats {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  margin-top: 8px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.profile-stat {
+  flex: 1;
+  padding: 12px 8px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.profile-stat:last-child { border-right: none; }
+
+.profile-stat__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: .9rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 2px;
+}
+
+.profile-stat__label {
+  display: block;
+  font-size: .62rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+/* Sections de configuration */
+.profile-sections { display: flex; flex-direction: column; gap: 16px; }
+
+.profile-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.profile-info-label {
+  display: block;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 4px;
+}
+
+.profile-info-value {
+  display: block;
+  font-size: .9rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Section 2FA */
+.twofa-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  background: rgba(255,92,56,.05);
+  border: 1px solid rgba(255,92,56,.15);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.twofa-info__icon { font-size: 1.5rem; flex-shrink: 0; }
+
+.twofa-info__title { font-size: .9rem; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+
+.twofa-info__desc { font-size: .8rem; color: var(--text-secondary); line-height: 1.6; }
+
+.twofa-apps {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.twofa-app-badge {
+  padding: 5px 12px;
+  background: rgba(255,255,255,.04);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-full);
+  font-size: .75rem;
+  color: var(--text-secondary);
+}
+
+/* Étapes de configuration */
+.twofa-steps { display: flex; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+
+.twofa-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: .85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.twofa-step__num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(255,92,56,.1);
+  color: var(--coral);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+/* QR Code */
+.twofa-qr-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 16px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.twofa-qr {
+  width: 150px;
+  height: 150px;
+  background: #fff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.twofa-qr img { width: 100%; height: 100%; }
+
+.twofa-secret-wrap { flex: 1; }
+
+.twofa-secret-label {
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 8px;
+}
+
+.twofa-secret {
+  font-family: 'Courier New', monospace;
+  font-size: .85rem;
+  color: var(--text-primary);
+  background: rgba(255,255,255,.05);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 10px;
+  word-break: break-all;
+  letter-spacing: .1em;
+}
+
+/* 2FA actif */
+.twofa-active {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  background: rgba(0,200,150,.07);
+  border: 1px solid rgba(0,200,150,.2);
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+.twofa-active__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,200,150,.15);
+  color: var(--mint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.twofa-active__title { font-size: .9rem; font-weight: 700; color: var(--mint); margin-bottom: 2px; }
+
+.twofa-active__desc { font-size: .8rem; color: var(--text-secondary); }
+
+@media (max-width: 900px) {
+  .profile-grid { grid-template-columns: 1fr; }
+  .profile-sidebar-card { flex-direction: row; align-items: center; text-align: left; flex-wrap: wrap; }
+  .profile-stats { width: auto; flex: 1; }
+}
+
+@media (max-width: 600px) {
+  .profile-info-grid { grid-template-columns: 1fr; }
+  .form-row-2 { grid-template-columns: 1fr; gap: 0; }
+  .twofa-qr-wrap { flex-direction: column; align-items: center; text-align: center; }
+}

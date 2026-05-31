@@ -1,0 +1,93 @@
+/* ============================================================
+   AtlânticoPay — Styles de la page des mouvements
+   Fichier : css/transactions.css
+   ============================================================ */
+
+/* Filtres */
+.tx-filters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.tx-filters__search { flex: 1; min-width: 200px; }
+
+.tx-filters__right {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Résumé de période */
+.tx-summary {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 16px;
+}
+
+.tx-summary__item { flex: 1; text-align: center; padding: 0 16px; }
+
+.tx-summary__label {
+  display: block;
+  font-size: .72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin-bottom: 4px;
+}
+
+.tx-summary__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -.02em;
+}
+
+.tx-summary__value--in  { color: var(--mint); }
+.tx-summary__value--out { color: var(--coral); }
+.tx-summary__sep { width: 1px; height: 36px; background: var(--border); flex-shrink: 0; }
+
+/* Groupe de date */
+.tx-group { padding: 0; }
+
+.tx-group__date {
+  padding: 10px 20px 6px;
+  font-size: .72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: rgba(255,255,255,.02);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Pagination */
+.tx-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+}
+
+.tx-pagination__info {
+  font-size: .82rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+  .tx-filters { flex-direction: column; align-items: stretch; }
+  .tx-filters__right { flex-direction: column; }
+  .tx-summary { flex-direction: column; gap: 12px; }
+  .tx-summary__sep { width: 100%; height: 1px; }
+}

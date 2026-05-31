@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Administração — AtlânticoPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+  <!-- ── SIDEBAR ADMIN ─────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="logo">
+        <div class="logo-mark">A</div>
+        <span class="logo-text">Atlântico<span>Pay</span></span>
+      </a>
+      <span class="admin-tag">Admin</span>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-group-label">Administração</span>
+      <a href="#" class="nav-item active" data-section="dashboard">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-section="users">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span>
+        Utilizadores
+        <span class="nav-badge" id="adminUserCount">—</span>
+      </a>
+      <a href="#" class="nav-item" data-section="loans">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        Empréstimos
+        <span class="nav-badge" id="adminLoanCount" style="background:var(--gold);">—</span>
+      </a>
+      <a href="#" class="nav-item" data-section="transactions">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+        Movimentos
+      </a>
+      <span class="nav-group-label" style="margin-top:8px;">Utilizador</span>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></span>
+        Voltar ao painel
+      </a>
+      <button class="nav-item" onclick="logout()" style="width:100%;text-align:left;">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+        Terminar sessão
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user" id="sidebarUser">
+        <div class="user-avatar" id="sidebarAvatar">--</div>
+        <div style="overflow:hidden;"><div class="user-name" id="sidebarName">Admin</div><div class="user-email" id="sidebarEmail">...</div></div>
+      </a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ── CONTEÚDO PRINCIPAL ─────────────────────────────────── -->
+  <main class="app-main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-burger" id="topbarBurger"><span></span><span></span><span></span></button>
+        <span class="topbar-title" id="adminSectionTitle">Dashboard de Administração</span>
+      </div>
+      <div class="topbar-right">
+        <div class="admin-live-badge">
+          <span class="admin-live-dot"></span>
+          <span>Ao vivo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- ════════════════════════════════════════════════════
+           SECÇÃO: DASHBOARD
+      ════════════════════════════════════════════════════ -->
+      <div id="sectionDashboard" class="admin-section">
+
+        <!-- KPI Cards -->
+        <div class="admin-kpis animate-fadeUp">
+          <div class="kpi-card">
+            <div class="kpi-card__icon" style="background:rgba(255,92,56,.12);color:var(--coral);">👥</div>
+            <div class="kpi-card__body">
+              <div class="kpi-card__label">Total utilizadores</div>
+              <div class="kpi-card__value" id="kpiUsers"><div class="skeleton" style="width:60px;height:28px;"></div></div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__icon" style="background:rgba(0,200,150,.12);color:var(--mint);">💰</div>
+            <div class="kpi-card__body">
+              <div class="kpi-card__label">Volume transacionado</div>
+              <div class="kpi-card__value" id="kpiVolume"><div class="skeleton" style="width:100px;height:28px;"></div></div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__icon" style="background:rgba(255,201,71,.12);color:var(--gold);">🏦</div>
+            <div class="kpi-card__body">
+              <div class="kpi-card__label">Empréstimos pendentes</div>
+              <div class="kpi-card__value" id="kpiLoansPending"><div class="skeleton" style="width:40px;height:28px;"></div></div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-card__icon" style="background:rgba(74,158,255,.12);color:var(--blue-soft);">📈</div>
+            <div class="kpi-card__body">
+              <div class="kpi-card__label">Novos hoje</div>
+              <div class="kpi-card__value" id="kpiNewToday"><div class="skeleton" style="width:40px;height:28px;"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Últimos registos -->
+        <div class="admin-grid animate-fadeUp delay-1">
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Últimos utilizadores registados</span>
+              <button class="btn btn-ghost btn-sm" onclick="switchSection('users')">Ver todos</button>
+            </div>
+            <div id="recentUsersAdmin">
+              <div class="panel-body"><div class="skeleton" style="height:50px;border-radius:8px;margin-bottom:8px;"></div><div class="skeleton" style="height:50px;border-radius:8px;"></div></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Empréstimos a aguardar decisão</span>
+              <button class="btn btn-ghost btn-sm" onclick="switchSection('loans')">Ver todos</button>
+            </div>
+            <div id="pendingLoansAdmin">
+              <div class="panel-body"><div class="skeleton" style="height:50px;border-radius:8px;margin-bottom:8px;"></div><div class="skeleton" style="height:50px;border-radius:8px;"></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════════════════════════════════════════════════════
+           SECÇÃO: UTILIZADORES
+      ════════════════════════════════════════════════════ -->
+      <div id="sectionUsers" class="admin-section" style="display:none;">
+
+        <!-- Barra de pesquisa e filtros -->
+        <div class="admin-toolbar animate-fadeUp">
+          <div class="input-wrapper" style="flex:1;max-width:400px;">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="userSearch" class="form-input" placeholder="Pesquisar por nome ou email..." />
+          </div>
+          <select id="userStatusFilter" class="form-input" style="width:auto;">
+            <option value="">Todos os estados</option>
+            <option value="active">Ativos</option>
+            <option value="suspended">Suspensos</option>
+          </select>
+        </div>
+
+        <!-- Tabela de utilizadores -->
+        <div class="panel animate-fadeUp delay-1">
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="usersTable">
+              <thead>
+                <tr>
+                  <th>Utilizador</th>
+                  <th>Email</th>
+                  <th>Saldo</th>
+                  <th>Estado</th>
+                  <th>Registado em</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="6" style="text-align:center;padding:32px;color:var(--text-muted);">A carregar...</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tx-pagination" id="usersPagination" style="display:none;">
+            <button class="btn btn-ghost btn-sm" id="usersPrevBtn" disabled>← Anterior</button>
+            <span class="tx-pagination__info" id="usersPageInfo">Página 1</span>
+            <button class="btn btn-ghost btn-sm" id="usersNextBtn">Seguinte →</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════════════════════════════════════════════════════
+           SECÇÃO: EMPRÉSTIMOS
+      ════════════════════════════════════════════════════ -->
+      <div id="sectionLoans" class="admin-section" style="display:none;">
+
+        <div class="admin-toolbar animate-fadeUp">
+          <div class="tabs" style="margin-bottom:0;flex:1;max-width:400px;" id="loanAdminTabs">
+            <button class="tab active" data-tab="pending-loans">Em análise</button>
+            <button class="tab" data-tab="approved-loans">Aprovados</button>
+            <button class="tab" data-tab="rejected-loans">Rejeitados</button>
+          </div>
+        </div>
+
+        <div class="tab-panel active animate-fadeUp delay-1" data-panel="pending-loans">
+          <div class="panel">
+            <div id="pendingLoansList">
+              <div class="panel-body"><div class="skeleton" style="height:80px;border-radius:8px;margin-bottom:10px;"></div><div class="skeleton" style="height:80px;border-radius:8px;"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="approved-loans">
+          <div class="panel">
+            <div id="approvedLoansList">
+              <div class="empty-state"><div class="empty-state__icon">✅</div><div class="empty-state__title">Sem empréstimos aprovados</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" data-panel="rejected-loans">
+          <div class="panel">
+            <div id="rejectedLoansList">
+              <div class="empty-state"><div class="empty-state__icon">❌</div><div class="empty-state__title">Sem empréstimos rejeitados</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ════════════════════════════════════════════════════
+           SECÇÃO: MOVIMENTOS
+      ════════════════════════════════════════════════════ -->
+      <div id="sectionTransactions" class="admin-section" style="display:none;">
+        <div class="admin-toolbar animate-fadeUp">
+          <div class="input-wrapper" style="flex:1;max-width:400px;">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="adminTxSearch" class="form-input" placeholder="Pesquisar por utilizador ou descrição..." />
+          </div>
+        </div>
+        <div class="panel animate-fadeUp delay-1">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Data</th><th>Utilizador</th><th>Tipo</th><th>Montante</th><th>Descrição</th></tr>
+              </thead>
+              <tbody id="adminTxBody">
+                <tr><td colspan="5" style="text-align:center;padding:32px;color:var(--text-muted);">A carregar...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </main>
+
+  <!-- ════ MODAL: VER/GERIR UTILIZADOR ════════════════════════ -->
+  <div class="modal-overlay" id="userModalOverlay">
+    <div class="modal" style="max-width:560px;">
+      <button class="modal-close" onclick="closeModal('userModalOverlay')">✕</button>
+      <div class="modal-title" id="userModalTitle">Gerir utilizador</div>
+
+      <!-- Info do utilizador -->
+      <div class="admin-user-profile" id="userModalProfile"></div>
+
+      <div class="alert alert-error"   id="userModalError"   style="display:none;"></div>
+      <div class="alert alert-success" id="userModalSuccess" style="display:none;"></div>
+
+      <!-- Tabs de ações -->
+      <div class="tabs" id="userModalTabs" style="margin-bottom:20px;">
+        <button class="tab active" data-tab="u-balance">Saldo</button>
+        <button class="tab" data-tab="u-status">Estado</button>
+        <button class="tab" data-tab="u-history">Histórico</button>
+      </div>
+
+      <!-- Painel: Ajustar saldo -->
+      <div class="tab-panel active" data-panel="u-balance">
+        <div class="form-group">
+          <label class="form-label">Operação</label>
+          <div class="admin-balance-ops">
+            <button class="admin-op-btn active" data-op="credit" id="opCreditBtn">
+              <span>+</span> Creditar
+            </button>
+            <button class="admin-op-btn" data-op="debit" id="opDebitBtn">
+              <span>−</span> Debitar
+            </button>
+          </div>
+          <input type="hidden" id="balanceOperation" value="credit" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Montante</label>
+          <div class="input-wrapper">
+            <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-weight:700;">€</span>
+            <input type="number" id="balanceAmount" class="form-input" style="padding-left:30px;" placeholder="0,00" min="0.01" step="0.01" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Motivo / Descrição</label>
+          <input type="text" id="balanceReason" class="form-input" placeholder="Ex: Bónus, correção, ajuste..." maxlength="100" />
+        </div>
+        <button class="btn btn-primary btn-full" id="applyBalanceBtn">
+          <span id="applyBalanceText">Aplicar ajuste</span>
+          <div class="spinner spinner-sm" id="applyBalanceSpinner" style="display:none;"></div>
+        </button>
+      </div>
+
+      <!-- Painel: Estado da conta -->
+      <div class="tab-panel" data-panel="u-status">
+        <div class="admin-status-info" id="userStatusInfo"></div>
+        <div class="form-group" style="margin-top:16px;">
+          <label class="form-label">Motivo da ação</label>
+          <textarea id="statusReason" class="form-input" style="resize:vertical;min-height:80px;" placeholder="Descreva o motivo da suspensão ou reativação..." maxlength="300"></textarea>
+        </div>
+        <div class="flex gap-8">
+          <button class="btn btn-danger btn-full" id="suspendUserBtn">
+            <span id="suspendText">Suspender conta</span>
+            <div class="spinner spinner-sm" id="suspendSpinner" style="display:none;"></div>
+          </button>
+          <button class="btn btn-mint btn-full" id="reactivateUserBtn">
+            <span id="reactivateText">Reativar conta</span>
+            <div class="spinner spinner-sm" id="reactivateSpinner" style="display:none;"></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Painel: Histórico de movimentos do utilizador -->
+      <div class="tab-panel" data-panel="u-history">
+        <div id="userHistoryList">
+          <div class="skeleton" style="height:45px;border-radius:8px;margin-bottom:8px;"></div>
+          <div class="skeleton" style="height:45px;border-radius:8px;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ════ MODAL: DECISÃO DE EMPRÉSTIMO ════════════════════════ -->
+  <div class="modal-overlay" id="loanDecisionModalOverlay">
+    <div class="modal" style="max-width:480px;">
+      <button class="modal-close" onclick="closeModal('loanDecisionModalOverlay')">✕</button>
+      <div class="modal-title" id="loanDecisionTitle">Decisão sobre empréstimo</div>
+
+      <div class="admin-loan-detail" id="loanDecisionDetail"></div>
+
+      <div class="alert alert-error"   id="loanDecisionError"   style="display:none;"></div>
+      <div class="alert alert-success" id="loanDecisionSuccess" style="display:none;"></div>
+
+      <div class="form-group">
+        <label class="form-label">Comentário / Justificação</label>
+        <textarea id="loanDecisionComment" class="form-input" style="resize:vertical;min-height:80px;" placeholder="Motivo da aprovação ou rejeição..." maxlength="300"></textarea>
+      </div>
+
+      <div class="flex gap-8">
+        <button class="btn btn-danger btn-full" id="rejectLoanBtn">
+          <span id="rejectLoanText">❌ Rejeitar</span>
+          <div class="spinner spinner-sm" id="rejectLoanSpinner" style="display:none;"></div>
+        </button>
+        <button class="btn btn-mint btn-full" id="approveLoanBtn">
+          <span id="approveLoanText">✓ Aprovar</span>
+          <div class="spinner spinner-sm" id="approveLoanSpinner" style="display:none;"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

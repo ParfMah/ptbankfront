@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transferências — AtlânticoPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/transfer.css" />
+</head>
+<body>
+
+  <!-- ── SIDEBAR (mesma estrutura em todas as páginas) ─── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="/" class="logo">
+        <div class="logo-mark">A</div>
+        <span class="logo-text">Atlântico<span>Pay</span></span>
+      </a>
+    </div>
+    <nav class="sidebar-nav">
+      <span class="nav-group-label">Principal</span>
+      <a href="dashboard.html" class="nav-item">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></span>
+        Painel
+      </a>
+      <a href="transfer.html" class="nav-item active">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg></span>
+        Transferências
+      </a>
+      <a href="transactions.html" class="nav-item">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>
+        Movimentos
+      </a>
+      <a href="loans.html" class="nav-item">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+        Empréstimos
+      </a>
+      <a href="statements.html" class="nav-item">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        Extratos
+      </a>
+      <span class="nav-group-label" style="margin-top:8px;">Conta</span>
+      <a href="profile.html" class="nav-item">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        Perfil e Segurança
+      </a>
+      <a href="admin.html" class="nav-item nav-item--admin" style="display:none;">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14"/><path d="M4.93 4.93a10 10 0 000 14.14"/></svg></span>
+        Administração
+        <span class="nav-badge">Admin</span>
+      </a>
+      <button class="nav-item" onclick="logout()" style="width:100%;text-align:left;">
+        <span class="nav-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></span>
+        Terminar sessão
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <a href="profile.html" class="sidebar-user" id="sidebarUser">
+        <div class="user-avatar" id="sidebarAvatar">--</div>
+        <div style="overflow:hidden;">
+          <div class="user-name" id="sidebarName">A carregar...</div>
+          <div class="user-email" id="sidebarEmail">...</div>
+        </div>
+        <svg class="sidebar-user-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </aside>
+
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ── CONTEÚDO PRINCIPAL ─────────────────────────────── -->
+  <main class="app-main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="topbar-burger" id="topbarBurger"><span></span><span></span><span></span></button>
+        <span class="topbar-title">Transferências</span>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-notif" id="topbarNotif">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg>
+          <div class="topbar-notif__dot"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <!-- ── Layout de transferências ────────────────────── -->
+      <div class="transfer-layout">
+
+        <!-- Coluna esquerda — formulários -->
+        <div class="transfer-forms">
+
+          <!-- Tabs: Imediata / Programada -->
+          <div class="tabs" id="transferTabs">
+            <button class="tab active" data-tab="instant">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:middle;margin-right:4px;"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Imediata
+            </button>
+            <button class="tab" data-tab="scheduled">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:middle;margin-right:4px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Programada
+            </button>
+          </div>
+
+          <!-- ═══ PAINEL 1 — Transferência imediata ═════ -->
+          <div class="tab-panel active" data-panel="instant">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">Nova transferência imediata</span>
+                <span class="badge badge-success">Instantâneo</span>
+              </div>
+              <div class="panel-body">
+                <div class="alert alert-error"   id="instantError"   style="display:none;"></div>
+                <div class="alert alert-success" id="instantSuccess" style="display:none;"></div>
+
+                <!-- Saldo disponível -->
+                <div class="transfer-balance-info" id="instantBalance">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+                  Saldo disponível: <strong id="availableBalance">—</strong>
+                </div>
+
+                <form id="instantForm" novalidate>
+                  <!-- Destinatário -->
+                  <div class="form-group">
+                    <label class="form-label">Destinatário (email ou IBAN)</label>
+                    <div class="input-wrapper">
+                      <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <input type="text" id="recipientEmail" class="form-input" placeholder="email@destinatario.pt ou IBAN" required />
+                    </div>
+                  </div>
+
+                  <!-- Montante -->
+                  <div class="form-group">
+                    <label class="form-label">Montante</label>
+                    <div class="input-wrapper">
+                      <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-weight:700;font-size:1rem;">€</span>
+                      <input type="number" id="instantAmount" class="form-input" style="padding-left:30px;" placeholder="0,00" min="0.01" step="0.01" required />
+                    </div>
+                  </div>
+
+                  <!-- Descrição -->
+                  <div class="form-group">
+                    <label class="form-label">Descrição <span style="color:var(--text-muted);font-weight:400;">(opcional)</span></label>
+                    <input type="text" id="instantDescription" class="form-input" placeholder="Ex: Renda de março, almoço, etc." maxlength="100" />
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-full" id="instantBtn">
+                    <span id="instantBtnText">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:middle;margin-right:6px;"><path d="M22 2L11 13"/><path d="M22 2L15 22 11 13 2 9l20-7z"/></svg>
+                      Enviar transferência
+                    </span>
+                    <div class="spinner spinner-sm" id="instantSpinner" style="display:none;"></div>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- ═══ PAINEL 2 — Transferência programada ════ -->
+          <div class="tab-panel" data-panel="scheduled">
+            <div class="panel">
+              <div class="panel-header">
+                <span class="panel-title">Nova transferência programada</span>
+                <span class="badge badge-info">Recorrente</span>
+              </div>
+              <div class="panel-body">
+                <div class="alert alert-error"   id="scheduledError"   style="display:none;"></div>
+                <div class="alert alert-success" id="scheduledSuccess" style="display:none;"></div>
+
+                <form id="scheduledForm" novalidate>
+                  <!-- Destinatário -->
+                  <div class="form-group">
+                    <label class="form-label">Destinatário (email ou IBAN)</label>
+                    <div class="input-wrapper">
+                      <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                      <input type="text" id="schRecipient" class="form-input" placeholder="email@destinatario.pt ou IBAN" required />
+                    </div>
+                  </div>
+
+                  <!-- Montante -->
+                  <div class="form-group">
+                    <label class="form-label">Montante</label>
+                    <div class="input-wrapper">
+                      <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--text-secondary);font-weight:700;font-size:1rem;">€</span>
+                      <input type="number" id="schAmount" class="form-input" style="padding-left:30px;" placeholder="0,00" min="0.01" step="0.01" required />
+                    </div>
+                  </div>
+
+                  <!-- Frequência -->
+                  <div class="form-group">
+                    <label class="form-label">Frequência</label>
+                    <div class="frequency-selector" id="frequencySelector">
+                      <button type="button" class="freq-btn active" data-freq="daily">Diária</button>
+                      <button type="button" class="freq-btn" data-freq="weekly">Semanal</button>
+                      <button type="button" class="freq-btn" data-freq="monthly">Mensal</button>
+                    </div>
+                    <input type="hidden" id="schFrequency" value="daily" />
+                  </div>
+
+                  <!-- Data de início -->
+                  <div class="form-group">
+                    <label class="form-label">Data de início</label>
+                    <input type="date" id="schStartDate" class="form-input" required />
+                  </div>
+
+                  <!-- Data de fim (opcional) -->
+                  <div class="form-group">
+                    <label class="form-label">Data de fim <span style="color:var(--text-muted);font-weight:400;">(opcional)</span></label>
+                    <input type="date" id="schEndDate" class="form-input" />
+                  </div>
+
+                  <!-- Descrição -->
+                  <div class="form-group">
+                    <label class="form-label">Descrição <span style="color:var(--text-muted);font-weight:400;">(opcional)</span></label>
+                    <input type="text" id="schDescription" class="form-input" placeholder="Ex: Renda mensal, poupança, etc." maxlength="100" />
+                  </div>
+
+                  <button type="submit" class="btn btn-primary btn-full" id="scheduledBtn">
+                    <span id="scheduledBtnText">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="display:inline;vertical-align:middle;margin-right:6px;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                      Programar transferência
+                    </span>
+                    <div class="spinner spinner-sm" id="scheduledSpinner" style="display:none;"></div>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /transfer-forms -->
+
+        <!-- Coluna direita — lista de programadas + historial -->
+        <div class="transfer-aside">
+
+          <!-- Transferências programadas ativas -->
+          <div class="panel">
+            <div class="panel-header">
+              <span class="panel-title">Transferências programadas</span>
+              <span class="badge badge-info" id="scheduledCount">0</span>
+            </div>
+            <div id="scheduledList">
+              <div class="empty-state">
+                <div class="empty-state__icon">⏱</div>
+                <div class="empty-state__title">Sem transferências programadas</div>
+                <div class="empty-state__desc">Crie uma transferência automática recorrente</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Últimas transferências enviadas -->
+          <div class="panel" style="margin-top:16px;">
+            <div class="panel-header">
+              <span class="panel-title">Transferências recentes</span>
+            </div>
+            <div id="recentTransfersList">
+              <div class="panel-body" style="padding:16px 20px;">
+                <div class="skeleton" style="height:14px;width:100%;margin-bottom:10px;"></div>
+                <div class="skeleton" style="height:14px;width:80%;margin-bottom:10px;"></div>
+                <div class="skeleton" style="height:14px;width:90%;"></div>
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /transfer-aside -->
+
+      </div><!-- /transfer-layout -->
+
+    </div><!-- /page-content -->
+  </main>
+
+  <!-- ═══ MODAL DE CONFIRMAÇÃO DE TRANSFERÊNCIA ════════════ -->
+  <div class="modal-overlay" id="confirmModalOverlay">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal('confirmModalOverlay')">✕</button>
+      <div class="modal-title">Confirmar transferência</div>
+      <div class="modal-desc">Verifique os detalhes antes de enviar.</div>
+
+      <div class="confirm-details" id="confirmDetails">
+        <!-- Preenchido dinamicamente -->
+      </div>
+
+      <div class="alert alert-warning" style="margin-bottom:16px;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>As transferências imediatas são <strong>irreversíveis</strong>. Confirme os dados do destinatário.</span>
+      </div>
+
+      <div class="flex" style="gap:10px;">
+        <button class="btn btn-outline btn-full" onclick="closeModal('confirmModalOverlay')">Cancelar</button>
+        <button class="btn btn-primary btn-full" id="confirmTransferBtn">
+          <span id="confirmBtnText">Confirmar e enviar</span>
+          <div class="spinner spinner-sm" id="confirmSpinner" style="display:none;"></div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/transfer.js"></script>
+</body>
+</html>

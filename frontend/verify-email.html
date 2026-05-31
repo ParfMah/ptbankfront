@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificar Email — AtlânticoPay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="bg-orb bg-orb--coral"></div>
+    <div class="bg-orb bg-orb--mint"></div>
+  </div>
+
+  <div class="auth-centered">
+    <a href="/" class="logo" style="margin-bottom:48px;">
+      <div class="logo-mark">A</div>
+      <span class="logo-text">Atlântico<span>Pay</span></span>
+    </a>
+
+    <div class="auth-card" style="text-align:center;">
+
+      <!-- Estado — A verificar -->
+      <div id="stateVerifying">
+        <div class="auth-card__icon">⏳</div>
+        <h2 class="auth-title">A verificar o seu email...</h2>
+        <p class="auth-subtitle">Por favor aguarde um momento.</p>
+        <div class="flex-center mt-24">
+          <div class="spinner spinner-lg"></div>
+        </div>
+      </div>
+
+      <!-- Estado — Sucesso -->
+      <div id="stateSuccess" style="display:none;">
+        <div class="auth-card__icon" style="background:rgba(0,200,150,0.12);color:var(--mint);font-size:2.5rem;">✓</div>
+        <h2 class="auth-title">Email verificado!</h2>
+        <p class="auth-subtitle" style="margin-bottom:24px;">
+          A sua conta AtlânticoPay está ativa e pronta a usar.
+          Bem-vindo à família!
+        </p>
+        <div class="alert alert-success">
+          <span>🎉</span>
+          <span>A sua conta foi verificada com sucesso. Vai ser redirecionado em breve.</span>
+        </div>
+        <a href="login.html" class="btn btn-primary btn-full" style="margin-top:20px;">
+          Entrar na conta
+        </a>
+      </div>
+
+      <!-- Estado — Erro -->
+      <div id="stateError" style="display:none;">
+        <div class="auth-card__icon" style="background:rgba(239,68,68,0.12);color:#EF4444;">⚠️</div>
+        <h2 class="auth-title">Link inválido ou expirado</h2>
+        <p class="auth-subtitle" style="margin-bottom:24px;">
+          Este link de verificação já não é válido. Pode ter expirado (validade de 24h)
+          ou já ter sido utilizado.
+        </p>
+        <a href="login.html" class="btn btn-primary btn-full">
+          Ir para o início de sessão
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => initVerifyEmailPage());
+  </script>
+</body>
+</html>
